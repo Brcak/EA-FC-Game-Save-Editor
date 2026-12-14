@@ -6,3 +6,6 @@
 #clubPanel{border:1px solid #39564a;background:#162820;padding:10px;border-radius:8px;margin-bottom:12px}#clubPanel[hidden]{display:none}#clubPanel h3{font-size:16px;margin:0;color:#65e7ab}#clubPanel small{display:block;margin-bottom:8px}#clubPanel button{width:100%}
 
 nav{flex-wrap:wrap;justify-content:flex-end}nav #edition{width:auto;margin:0;max-width:165px}header>div{flex-shrink:0}
+
+/* Original football branding */
+header{background:#101814 url('assets/pitch.svg') center right/cover no-repeat;border-bottom:2px solid #a4ff38;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brand img{flex:none}h1 span{color:#a4ff38}body{background:#0c120f}aside,.list,.details{background:#151e19;border-color:#34483b}button:hover:not(:disabled),.record.active{border-color:#a4ff38}#open,#save,#stage{background:#315b25}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #a4ff38;outline-offset:2px}
