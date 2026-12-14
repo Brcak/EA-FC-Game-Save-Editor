@@ -6,7 +6,7 @@ const {constants}=require('node:fs');
 const {Readable,Transform}=require('node:stream');
 const {pipeline}=require('node:stream/promises');
 const path=require('node:path');
-const REPO='Brcak/EA-FC-26-Game-Save-Editor';
+const REPO='Brcak/EA-FC-Game-Save-Editor';
 const API='https://api.github.com/repos/'+REPO+'/releases?per_page=100';
 const names=['FC26SaveEditor-Setup.exe','FC26SaveEditor-Portable.exe'];
 function parts(v){if(typeof v!=='string'||!/^\d+\.\d+\.\d+$/.test(v))return null;const p=v.split('.').map(Number);return p.every(Number.isSafeInteger)?p:null;}
