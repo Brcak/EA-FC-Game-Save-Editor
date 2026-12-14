@@ -1,0 +1,47 @@
+name: Finance validation
+on:
+  pull_request:
+  push:
+    branches:
+      - experimental/finance-budget-probe
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install
+      - run: node --check renderer.js
+      - run: node --check main.cjs
+      - run: npm test
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: experimental-windows-build
+          path: dist/*.exe
+          if-no-files-found: error
+      - name: Publish validated preview
+        if: github.event_name == 'push' && github.ref == 'refs/heads/experimental/finance-budget-probe'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          if ($version -ne '0.2.6') { throw 'Unexpected version' }
+          $files = @{}
+          foreach ($name in @('FC26SaveEditor-Setup.exe','FC26SaveEditor-Portable.exe')) {
+            $file = Get-Item "dist/$name"
+            $files[$name] = @{sha256=(Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLower();size=$file.Length}
+          }
+          @{version=$version;files=$files} | ConvertTo-Json -Depth 5 | Set-Content dist/update-manifest.json -Encoding utf8NoBOM
+          $tag = "preview-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          gh release create $tag --target $env:GITHUB_SHA --title "FC Save Editor $version experimental" --notes "Version: $version" --prerelease --draft
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed' }
+          gh release upload $tag dist/FC26SaveEditor-Setup.exe dist/FC26SaveEditor-Portable.exe dist/update-manifest.json
+          if ($LASTEXITCODE -ne 0) { throw 'Asset upload failed' }
+          gh release edit $tag --draft=false
+          if ($LASTEXITCODE -ne 0) { throw 'Publication failed' }
