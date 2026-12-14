@@ -25,7 +25,7 @@ jobs:
           path: dist/*.exe
           if-no-files-found: error
       - name: Publish validated preview
-        if: github.event_name == 'push' && github.ref == 'refs/heads/experimental/finance-budget-probe'
+        if: false
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

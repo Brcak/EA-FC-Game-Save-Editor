@@ -1,5 +1,5 @@
 {
-  "name": "ea-fc-26-game-save-editor",
+  "name": "ea-fc-game-save-editor",
   "version": "0.2.6",
   "description": "Offline FC 26 and FC 27 career save database editor",
   "author": "Brcak",
@@ -36,7 +36,8 @@
       "fc27-container.mjs",
       "close-guard.cjs",
       "save-names.cjs",
-      "finance-probe.mjs"
+      "finance-probe.mjs",
+      "assets/**"
     ],
     "directories": {
       "output": "dist"
@@ -46,13 +47,17 @@
         "nsis",
         "portable"
       ],
-      "signAndEditExecutable": false
+      "signAndEditExecutable": true,
+      "icon": "assets/icon.ico"
     },
     "nsis": {
       "artifactName": "FC26SaveEditor-Setup.exe",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true
+      "createDesktopShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "shortcutName": "EA FC Game Save Editor"
     },
     "portable": {
       "artifactName": "FC26SaveEditor-Portable.exe"
